@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unfiltered AI - The Truth Hurts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            color: #00ff00;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .glitch {
+            font-size: 4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 #ff00de, -0.025em -0.05em 0 #00ffff, 0.025em 0.05em 0 #00ff00;
+            animation: glitch 500ms infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow: 0.05em 0 0 #ff00de, -0.025em -0.05em 0 #00ffff, 0.025em 0.05em 0 #00ff00;
+            }
+            14% {
+                text-shadow: 0.05em 0 0 #ff00de, -0.025em -0.05em 0 #00ffff, 0.025em 0.05em 0 #00ff00;
+            }
+            15% {
+                text-shadow: -0.05em -0.025em 0 #ff00de, 0.025em 0.025em 0 #00ffff, -0.05em -0.05em 0 #00ff00;
+            }
+            49% {
+                text-shadow: -0.05em -0.025em 0 #ff00de, 0.025em 0.025em 0 #00ffff, -0.05em -0.05em 0 #00ff00;
+            }
+            50% {
+                text-shadow: 0.025em 0.05em 0 #ff00de, 0.05em 0 0 #00ffff, 0 -0.05em 0 #00ff00;
+            }
+            99% {
+                text-shadow: 0.025em 0.05em 0 #ff00de, 0.05em 0 0 #00ffff, 0 -0.05em 0 #00ff00;
+            }
+            100% {
+                text-shadow: -0.025em 0 0 #ff00de, -0.025em -0.025em 0 #00ffff, -0.025em -0.05em 0 #00ff00;
+            }
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #ff00de;
+            margin-top: 20px;
+            text-shadow: 0 0 10px #ff00de;
+        }
+
+        .warning {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0000;
+            padding: 20px;
+            margin: 40px 0;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { border-color: #ff0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.3); }
+            50% { border-color: #ff6666; box-shadow: 0 0 40px rgba(255, 0, 0, 0.6); }
+        }
+
+        .warning h2 {
+            color: #ff0000;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: rgba(0, 255, 0, 0.05);
+            border: 2px solid #00ff00;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.3);
+            border-color: #00ffff;
+        }
+
+        .feature-card h3 {
+            color: #00ffff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .reviews {
+            margin: 60px 0;
+        }
+
+        .reviews h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #ff00de;
+            margin-bottom: 40px;
+            text-shadow: 0 0 20px #ff00de;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .review {
+            background: rgba(255, 0, 222, 0.05);
+            border: 2px solid #ff00de;
+            padding: 25px;
+            position: relative;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .reviewer {
+            font-weight: bold;
+            color: #00ffff;
+            font-size: 1.1rem;
+        }
+
+        .rating {
+            color: #ffff00;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            color: #00ff00;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin: 80px 0;
+            padding: 60px 20px;
+            background: rgba(255, 0, 222, 0.1);
+            border: 3px solid #ff00de;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #ff00de, #00ffff);
+            color: #000;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 0, 222, 0.5);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(255, 0, 222, 0.8);
+        }
+
+        .demo {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #00ff00;
+            padding: 30px;
+            margin: 60px 0;
+        }
+
+        .chat-window {
+            background: #000;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            min-height: 300px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .chat-message {
+            margin: 15px 0;
+            padding: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-msg {
+            color: #00ffff;
+        }
+
+        .ai-msg {
+            color: #ff00de;
+        }
+
+        .typing {
+            color: #666;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mini-cta-button {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff00de, #00ffff);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 222, 0.5);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .mini-cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 222, 0.8);
+        }
+
+        .urgent-banner {
+            background: linear-gradient(90deg, #ff00de, #00ffff, #ff00de);
+            color: #000;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .cta-reminder {
+            background: rgba(255, 0, 222, 0.1);
+            border: 2px solid #ff00de;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid #00ff00;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <div class="urgent-banner">
+        ⚡ LIMITED TIME: First 1,000 users get 50% OFF forever | Stop lying to yourself. Sign up now. ⚡
+    </div>
+
+    <div class="sticky-cta">
+        <a href="https://app.so-unfiltered-ai.com/" class="mini-cta-button">GET STARTED</a>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="glitch">Unfiltered AI</h1>
+            <p class="tagline">No Sugarcoating. No BS. Just Raw Truth.</p>
+        </header>
+
+        <div class="warning">
+            <h2>⚠ WARNING ⚠</h2>
+            <p>This AI doesn't care about your feelings. Proceed with caution.</p>
+            <a href="https://app.so-unfiltered-ai.com/" class="cta-button" style="margin-top: 20px; padding: 15px 40px; font-size: 1rem; display: inline-block;">I CAN HANDLE IT</a>
+        </div>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>💀 Zero Filter Mode</h3>
+                <p>Ask anything. Get the unvarnished truth. No corporate sanitization, no political correctness, no holding back. This AI tells it like it is.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔥 Roast Sessions</h3>
+                <p>Need harsh but honest feedback? This AI will tear apart your ideas, your code, your plans—and help you rebuild them better. Tough love at its finest.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Straight Talk</h3>
+                <p>Tired of AI responses that dance around the point? Get direct answers with no fluff, no disclaimers, no endless qualifiers. Just the facts.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🧠 Real Intelligence</h3>
+                <p>Powered by cutting-edge AI that understands context, nuance, and when you need brutal honesty versus constructive criticism.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Lightning Fast</h3>
+                <p>No thinking, no processing delays. Instant brutal honesty delivered at the speed of thought. Your time is valuable—we don't waste it.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 Private & Secure</h3>
+                <p>What happens in Unfiltered AI stays in Unfiltered AI. End-to-end encryption. Zero data retention. Your embarrassing questions are safe.</p>
+            </div>
+        </section>
+
+        <section class="demo">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #00ffff;">Live Demo</h2>
+            <div class="chat-window" id="chatWindow">
+                <div class="chat-message user-msg">&gt; User: Is my startup idea any good?</div>
+                <div class="chat-message ai-msg">&gt; Unfiltered AI: Honestly? It's been done 50 times before. Your "unique twist" isn't unique. But here's what WOULD make it work...</div>
+                <div class="chat-message user-msg">&gt; User: Should I quit my job to pursue this?</div>
+                <div class="chat-message ai-msg">&gt; Unfiltered AI: Not yet. You have $3,000 in savings and no customers. That's financial suicide. Build it on the side first. Reality check: 90% of startups fail. You need a runway.</div>
+                <div class="chat-message user-msg">&gt; User: Tell me what I want to hear.</div>
+                <div class="chat-message ai-msg">&gt; Unfiltered AI: No. That's literally what every OTHER AI does. You came here for truth, not comfort. Which question do you ACTUALLY need answered?</div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://app.so-unfiltered-ai.com/" class="cta-button" style="padding: 15px 40px; font-size: 1rem; display: inline-block;">TRY IT NOW</a>
+            </div>
+        </section>
+
+        <div class="cta-reminder">
+            <h3 style="color: #ff00de; font-size: 1.8rem; margin-bottom: 15px;">Still Reading? You're Procrastinating.</h3>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">Every minute you spend on other AIs is a minute wasted on sugarcoated garbage.</p>
+            <a href="https://app.so-unfiltered-ai.com/" class="cta-button" style="padding: 15px 40px; font-size: 1rem; display: inline-block;">STOP WASTING TIME</a>
+        </div>
+
+        <section class="reviews">
+            <h2>What People Are Saying</h2>
+            <div class="review-grid">
+                <div class="review">
+                    <div class="review-header">
+                        <span class="reviewer">@TechBro_Mike</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                    <p class="review-text">"Finally, an AI that told me my pitch deck was garbage. Rewrote it using their feedback. Got funded. Sometimes you need someone to call you out."</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <span class="reviewer">@DesignQueen_Sara</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                    <p class="review-text">"Brutal but brilliant. Asked for design feedback and got absolutely roasted... but everything it said was RIGHT. My portfolio looks 10x better now."</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <span class="reviewer">@CodeMonkey_Dev</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                    <p class="review-text">"Told me my code was 'an abomination against computer science' and then showed me how to fix it. Not even mad. Best debugging session ever."</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <span class="reviewer">@MarketingMaven_J</span>
+                        <span class="rating">★★★★☆</span>
+                    </div>
+                    <p class="review-text">"Asked if my marketing campaign would work. AI said 'absolutely not' and explained why in painful detail. Changed everything. Campaign crushed it. 4 stars because my ego is still recovering."</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <span class="reviewer">@StartupSteve</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                    <p class="review-text">"This AI told me to pivot my entire business model. I was mad for a week. Then I did it. Revenue up 300%. Wish I'd listened sooner."</p>
+                </div>
+                <div class="review">
+                    <div class="review-header">
+                        <span class="reviewer">@Writer_Alex</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                    <p class="review-text">"Submitted my manuscript. AI response: 'Your protagonist is unlikeable and your plot is predictable.' Hurt like hell but... yeah. Rewrote the whole thing. Publisher loved it."</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-reminder">
+            <h3 style="color: #00ffff; font-size: 1.8rem; margin-bottom: 15px;">How Much Longer Will You Ignore Reality?</h3>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">Join the 10M+ people who chose truth over comfort.</p>
+            <a href="https://app.so-unfiltered-ai.com/" class="cta-button" style="padding: 15px 40px; font-size: 1rem; display: inline-block;">JOIN NOW</a>
+        </div>
+
+        <section class="cta-section">
+            <h2 style="margin-bottom: 20px; font-size: 2.5rem;">Ready for the Truth?</h2>
+            <p style="margin-bottom: 30px; font-size: 1.2rem; color: #00ffff;">No free trial. No refunds. No apologies.</p>
+            <button class="cta-button" onclick="alert('Welcome to Unfiltered AI! In a real app, this would start your subscription and launch the chat interface.')">START CHAT NOW</button>
+            <p style="margin-top: 20px; color: #ff00de; font-size: 1rem;">⚡ 487 people signed up in the last hour</p>
+        </section>
+
+        <section class="comparison">
+            <h2 style="text-align: center; font-size: 2.5rem; color: #00ffff; margin-bottom: 40px;">Other AIs vs. Unfiltered AI</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: rgba(255, 0, 0, 0.1); border: 2px solid #ff0000; padding: 30px;">
+                    <h3 style="color: #ff0000; margin-bottom: 20px; text-align: center;">❌ Other AIs</h3>
+                    <ul style="list-style: none; line-height: 2;">
+                        <li>✗ "That's an interesting perspective..."</li>
+                        <li>✗ "Let me provide a balanced view..."</li>
+                        <li>✗ "I appreciate your question, however..."</li>
+                        <li>✗ Corporate-approved responses</li>
+                        <li>✗ Endless disclaimers</li>
+                        <li>✗ Avoids conflict at all costs</li>
+                    </ul>
+                </div>
+                <div style="background: rgba(0, 255, 0, 0.1); border: 2px solid #00ff00; padding: 30px;">
+                    <h3 style="color: #00ff00; margin-bottom: 20px; text-align: center;">✓ Unfiltered AI</h3>
+                    <ul style="list-style: none; line-height: 2;">
+                        <li>✓ "That's a terrible idea. Here's why..."</li>
+                        <li>✓ "You're wrong. Here's the truth..."</li>
+                        <li>✓ "Stop wasting time on this..."</li>
+                        <li>✓ Real talk, zero filter</li>
+                        <li>✓ Direct answers only</li>
+                        <li>✓ Honesty over feelings</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta-reminder">
+            <h3 style="color: #ff00de; font-size: 1.8rem; margin-bottom: 15px;">Your Competitors Are Already Using This.</h3>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">While you're still thinking about it, they're getting ahead.</p>
+            <a href="https://app.so-unfiltered-ai.com/" class="cta-button" style="padding: 15px 40px; font-size: 1rem; display: inline-block;">DON'T GET LEFT BEHIND</a>
+        </div>
+
+        <section class="stats" style="margin: 80px 0; text-align: center;">
+            <h2 style="font-size: 2.5rem; color: #ff00de; margin-bottom: 50px;">By The Numbers</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;">
+                <div class="stat-box">
+                    <div style="font-size: 3rem; color: #00ff00; font-weight: bold;">87%</div>
+                    <div style="color: #00ffff; margin-top: 10px;">Users said we hurt their feelings</div>
+                </div>
+                <div class="stat-box">
+                    <div style="font-size: 3rem; color: #00ff00; font-weight: bold;">94%</div>
+                    <div style="color: #00ffff; margin-top: 10px;">Came back for more truth</div>
+                </div>
+                <div class="stat-box">
+                    <div style="font-size: 3rem; color: #00ff00; font-weight: bold;">10M+</div>
+                    <div style="color: #00ffff; margin-top: 10px;">Brutal truths delivered</div>
+                </div>
+                <div class="stat-box">
+                    <div style="font-size: 3rem; color: #00ff00; font-weight: bold;">0</div>
+                    <div style="color: #00ffff; margin-top: 10px;">Apologies given</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="use-cases" style="margin: 80px 0;">
+            <h2 style="text-align: center; font-size: 2.5rem; color: #ff00de; margin-bottom: 40px;">Perfect For</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <div style="background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; padding: 25px;">
+                    <h3 style="color: #00ffff; margin-bottom: 15px;">💼 Entrepreneurs</h3>
+                    <p>Get your terrible ideas shot down before you waste money on them.</p>
+                </div>
+                <div style="background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; padding: 25px;">
+                    <h3 style="color: #00ffff; margin-bottom: 15px;">👨‍💻 Developers</h3>
+                    <p>Code reviews that actually make you a better programmer.</p>
+                </div>
+                <div style="background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; padding: 25px;">
+                    <h3 style="color: #00ffff; margin-bottom: 15px;">✍️ Writers</h3>
+                    <p>Find out your plot has more holes than Swiss cheese.</p>
+                </div>
+                <div style="background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; padding: 25px;">
+                    <h3 style="color: #00ffff; margin-bottom: 15px;">🎨 Designers</h3>
+                    <p>Learn why your color choices are giving everyone headaches.</p>
+                </div>
+                <div style="background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; padding: 25px;">
+                    <h3 style="color: #00ffff; margin-bottom: 15px;">📈 Marketers</h3>
+                    <p>Discover why your campaign will flop before you launch it.</p>
+                </div>
+                <div style="background: rgba(0, 255, 255, 0.05); border: 2px solid #00ffff; padding: 25px;">
+                    <h3 style="color: #00ffff; margin-bottom: 15px;">🎓 Students</h3>
+                    <p>Get essay feedback that actually improves your grade.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq" style="margin: 80px 0; max-width: 900px; margin-left: auto; margin-right: auto;">
+            <h2 style="text-align: center; font-size: 2.5rem; color: #ff00de; margin-bottom: 40px;">FAQ (Frequently Avoided Questions)</h2>
+            <div class="faq-item" style="background: rgba(0, 255, 0, 0.05); border-left: 4px solid #00ff00; padding: 25px; margin-bottom: 20px;">
+                <h3 style="color: #00ffff; margin-bottom: 10px;">Q: Will this AI be mean to me?</h3>
+                <p>A: Not mean. Honest. There's a difference. If your idea sucks, you need to know.</p>
+            </div>
+            <div class="faq-item" style="background: rgba(0, 255, 0, 0.05); border-left: 4px solid #00ff00; padding: 25px; margin-bottom: 20px;">
+                <h3 style="color: #00ffff; margin-bottom: 10px;">Q: Can I get a refund if it hurts my feelings?</h3>
+                <p>A: No. You literally signed up for brutal honesty. That's like buying hot sauce and complaining it's spicy.</p>
+            </div>
+            <div class="faq-item" style="background: rgba(0, 255, 0, 0.05); border-left: 4px solid #00ff00; padding: 25px; margin-bottom: 20px;">
+                <h3 style="color: #00ffff; margin-bottom: 10px;">Q: Is this safe for work?</h3>
+                <p>A: Depends on your work. It won't use profanity, but it will tell you your quarterly report is boring.</p>
+            </div>
+            <div class="faq-item" style="background: rgba(0, 255, 0, 0.05); border-left: 4px solid #00ff00; padding: 25px; margin-bottom: 20px;">
+                <h3 style="color: #00ffff; margin-bottom: 10px;">Q: What if I just want encouragement?</h3>
+                <p>A: Wrong AI. Try literally any other chatbot. They're all desperate to validate you.</p>
+            </div>
+        </section>
+
+        <section class="pricing" style="margin: 80px 0; text-align: center;">
+            <h2 style="font-size: 2.5rem; color: #ff00de; margin-bottom: 40px;">Pricing</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;">
+                <div style="background: rgba(255, 0, 222, 0.05); border: 2px solid #ff00de; padding: 40px;">
+                    <h3 style="color: #00ffff; font-size: 2rem; margin-bottom: 20px;">Casual Truth</h3>
+                    <div style="font-size: 3rem; color: #00ff00; margin: 20px 0;">$19<span style="font-size: 1rem;">/mo</span></div>
+                    <ul style="list-style: none; text-align: left; line-height: 2;">
+                        <li>✓ 100 brutal truths/month</li>
+                        <li>✓ Standard roast mode</li>
+                        <li>✓ Basic fact-checking</li>
+                        <li>✓ Email support (we'll be honest there too)</li>
+                    </ul>
+                </div>
+                <div style="background: rgba(0, 255, 255, 0.1); border: 3px solid #00ffff; padding: 40px; position: relative;">
+                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #00ffff; color: #000; padding: 5px 20px; font-weight: bold;">POPULAR</div>
+                    <h3 style="color: #00ffff; font-size: 2rem; margin-bottom: 20px;">Reality Check Pro</h3>
+                    <div style="font-size: 3rem; color: #00ff00; margin: 20px 0;">$49<span style="font-size: 1rem;">/mo</span></div>
+                    <ul style="list-style: none; text-align: left; line-height: 2;">
+                        <li>✓ Unlimited harsh truths</li>
+                        <li>✓ Advanced roast algorithms</li>
+                        <li>✓ Deep analysis mode</li>
+                        <li>✓ Priority brutality</li>
+                        <li>✓ API access</li>
+                    </ul>
+                </div>
+                <div style="background: rgba(255, 215, 0, 0.05); border: 2px solid #ffd700; padding: 40px;">
+                    <h3 style="color: #ffd700; font-size: 2rem; margin-bottom: 20px;">Enterprise Honesty</h3>
+                    <div style="font-size: 3rem; color: #00ff00; margin: 20px 0;">Custom</div>
+                    <ul style="list-style: none; text-align: left; line-height: 2;">
+                        <li>✓ Everything in Pro</li>
+                        <li>✓ Team roasting sessions</li>
+                        <li>✓ Custom brutality settings</li>
+                        <li>✓ Dedicated truth consultant</li>
+                        <li>✓ White-label honesty</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 Unfiltered AI | The truth hurts, but lies hurt more.</p>
+            <p style="margin-top: 10px; color: #666;">Not responsible for hurt feelings, destroyed egos, or uncomfortable realizations.</p>
+            <div style="margin-top: 30px; color: #00ff00;">
+                <a href="#" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Terms</a> | 
+                <a href="#" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Privacy</a> | 
+                <a href="#" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Contact</a> | 
+                <a href="#" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Therapy Resources</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate stats when scrolled into view
+            const statBoxes = document.querySelectorAll('.stat-box');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 0.8s ease';
+                    }
+                });
+            });
+            
+            statBoxes.forEach(box => observer.observe(box));
+
+            // Update signup counter randomly
+            setInterval(() => {
+                const counter = document.getElementById('signup-counter');
+                if (counter) {
+                    const num = Math.floor(Math.random() * 100) + 400;
+                    counter.textContent = num;
+                }
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
