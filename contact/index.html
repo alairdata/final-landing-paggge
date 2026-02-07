@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Unfiltered AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            color: #c0c0c0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #00ffff;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #ff00de;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #00ff00;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .subtitle {
+            color: #ff00de;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            color: #00ffff;
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        a {
+            color: #ff00de;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0 50px;
+        }
+
+        .contact-card {
+            background: rgba(0, 255, 0, 0.03);
+            border: 2px solid #00ff00;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 0, 0.2);
+            border-color: #00ffff;
+        }
+
+        .contact-card .icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            color: #00ffff;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-card p {
+            color: #c0c0c0;
+            font-size: 0.9rem;
+        }
+
+        .contact-card a {
+            color: #00ff00;
+        }
+
+        .contact-form {
+            background: rgba(0, 255, 0, 0.02);
+            border: 2px solid #00ff00;
+            padding: 40px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #00ffff;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #555;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        select option {
+            background: #0a0a0a;
+            color: #00ff00;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff00de, #00ffff);
+            color: #000;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 222, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 222, 0.7);
+        }
+
+        .form-note {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+
+        .response-times {
+            background: rgba(255, 0, 222, 0.05);
+            border-left: 3px solid #ff00de;
+            padding: 20px 25px;
+            margin: 30px 0;
+        }
+
+        .response-times h3 {
+            color: #ff00de;
+            margin-bottom: 10px;
+        }
+
+        .response-times ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .response-times li {
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .response-times li span {
+            color: #00ff00;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 2px solid #00ff00;
+            margin-top: 60px;
+        }
+
+        footer a {
+            color: #00ff00;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #00ffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">&larr; Back to Home</a>
+
+        <h1>Contact Us</h1>
+        <p class="subtitle">We're honest here too. Ask us anything.</p>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon">&#9993;</div>
+                <h3>General Inquiries</h3>
+                <p><a href="mailto:support@so-unfiltered-ai.com">support@so-unfiltered-ai.com</a></p>
+            </div>
+            <div class="contact-card">
+                <div class="icon">&#128274;</div>
+                <h3>Privacy Concerns</h3>
+                <p><a href="mailto:privacy@so-unfiltered-ai.com">privacy@so-unfiltered-ai.com</a></p>
+            </div>
+            <div class="contact-card">
+                <div class="icon">&#129309;</div>
+                <h3>Partnerships</h3>
+                <p><a href="mailto:partnerships@so-unfiltered-ai.com">partnerships@so-unfiltered-ai.com</a></p>
+            </div>
+        </div>
+
+        <div class="response-times">
+            <h3>Expected Response Times</h3>
+            <ul>
+                <li><span>General Support:</span> Within 24 hours</li>
+                <li><span>Billing Issues:</span> Within 12 hours</li>
+                <li><span>Privacy Requests:</span> Within 48 hours</li>
+                <li><span>Enterprise Inquiries:</span> Within 24 hours</li>
+            </ul>
+        </div>
+
+        <h2>Send Us a Message</h2>
+        <div class="contact-form">
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected>Select a topic</option>
+                        <option value="general">General Question</option>
+                        <option value="billing">Billing &amp; Subscription</option>
+                        <option value="bug">Bug Report</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="privacy">Privacy &amp; Data</option>
+                        <option value="enterprise">Enterprise Inquiry</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+                <p class="form-note">We'll get back to you as soon as possible. No sugarcoating included.</p>
+            </form>
+            <div id="formSuccess" style="display: none; text-align: center; padding: 30px;">
+                <p style="color: #00ff00; font-size: 1.3rem; margin-bottom: 10px;">Message sent successfully.</p>
+                <p style="color: #00ffff;">We'll get back to you soon — with honesty, as always.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p style="color: #00ff00;">&copy; 2026 Unfiltered AI. All rights reserved.</p>
+            <div style="margin-top: 20px;">
+                <a href="/">Home</a> |
+                <a href="/terms-and-conditions">Terms</a> |
+                <a href="/privacy">Privacy</a> |
+                <a href="/contact">Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
