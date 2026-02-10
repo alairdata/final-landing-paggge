@@ -300,12 +300,82 @@
             border-top: 2px solid #00ff00;
             margin-top: 80px;
         }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-brand {
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #c0c0c0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #00ffff;
+        }
+
+        .nav-cta {
+            padding: 8px 20px;
+            background: linear-gradient(45deg, #ff00de, #00ffff);
+            color: #000 !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem !important;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 12px 20px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="urgent-banner">
         ⚡ Start free. No credit card required. Upgrade when you're ready for more truth. ⚡
     </div>
+
+    <nav>
+        <a href="/" class="nav-brand">So UnFiltered AI</a>
+        <div class="nav-links">
+            <a href="#pricing">Pricing</a>
+            <a href="/terms-and-conditions">Terms</a>
+            <a href="/refund-policy">Refunds</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/contact">Contact</a>
+            <a href="https://app.so-unfiltered-ai.com/" class="nav-cta">Get Started</a>
+        </div>
+    </nav>
 
     <div class="sticky-cta">
         <a href="https://app.so-unfiltered-ai.com/" class="mini-cta-button">GET STARTED</a>
@@ -538,7 +608,7 @@
             </div>
         </section>
 
-        <section class="pricing" style="margin: 80px 0; text-align: center;">
+        <section id="pricing" class="pricing" style="margin: 80px 0; text-align: center;">
             <h2 style="font-size: 2.5rem; color: #ff00de; margin-bottom: 40px;">Pricing</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;">
                 <div style="background: rgba(255, 0, 222, 0.05); border: 2px solid #ff00de; padding: 40px;">
@@ -584,10 +654,11 @@
         </section>
 
         <footer>
-            <p>© 2026 Unfiltered AI | The truth hurts, but lies hurt more.</p>
+            <p>© 2026 So UnFiltered AI by SeedFest Technologies | The truth hurts, but lies hurt more.</p>
             <p style="margin-top: 10px; color: #666;">Not responsible for hurt feelings, destroyed egos, or uncomfortable realizations.</p>
             <div style="margin-top: 30px; color: #00ff00;">
                 <a href="/terms-and-conditions" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Terms</a> |
+                <a href="/refund-policy" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Refund Policy</a> |
                 <a href="/privacy" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Privacy</a> |
                 <a href="/contact" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Contact</a> |
                 <a href="https://www.betterhelp.com/" target="_blank" rel="noopener noreferrer" style="color: #00ff00; margin: 0 15px; text-decoration: none;">Therapy Resources</a>
